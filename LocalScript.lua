@@ -26,7 +26,7 @@ local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, 0, 0.1, 0)
 title.Position = UDim2.new(0, 0, 0.28, 0)
 title.BackgroundTransparency = 1
-title.Text = "? Loading the World... ?"
+title.Text = "? Loading the World... "
 title.Font = Enum.Font.FredokaOne
 title.TextScaled = true
 title.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -37,7 +37,7 @@ local tip = Instance.new("TextLabel")
 tip.Size = UDim2.new(1, 0, 0.06, 0)
 tip.Position = UDim2.new(0, 0, 0.39, 0)
 tip.BackgroundTransparency = 1
-tip.Text = "Adopt Me magic is loading... ??"
+tip.Text = "Adopt Me magic is loading... "
 tip.Font = Enum.Font.GothamBold
 tip.TextScaled = true
 tip.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -45,16 +45,16 @@ tip.Parent = bg
 
 -- Adopt Me tip list
 local tips = {
-	"Your pets are waking up! ??",
-	"Preparing your toys! ??",
-	"Bringing sunshine to the map ??",
-	"Brushing the unicorns ??",
-	"Polishing your stroller ?",
-	"Sorting your inventory ??",
-	"Hatching eggs... almost ready ??",
-	"Feeding the giraffes ??",
-	"Loading your daily login streak ??",
-	"Sparkling your house ?"
+	"Your pets are waking up! ",
+	"Preparing your toys! ",
+	"Bringing sunshine to the map ",
+	"Brushing the unicorns",
+	"Polishing your stroller ",
+	"Sorting your inventory ",
+	"Hatching eggs... almost ready ",
+	"Feeding the giraffes ",
+	"Loading your daily login streak ",
+	"Sparkling your house "
 }
 
 task.spawn(function()
@@ -111,3 +111,4 @@ task.spawn(function()
 	end
 	fadeOut()
 end)
+
