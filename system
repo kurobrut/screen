@@ -1,0 +1,136 @@
+-- =========================
+-- SERVICES
+-- =========================
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+
+-- =========================
+-- PREVENT DUPLICATES
+-- =========================
+pcall(function()
+	if CoreGui:FindFirstChild("KeySystemGUI") then
+		CoreGui.KeySystemGUI:Destroy()
+	end
+end)
+
+-- =========================
+-- GUI SETUP
+-- =========================
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "KeySystemGUI"
+ScreenGui.Parent = CoreGui
+ScreenGui.ResetOnSpawn = false
+
+local Main = Instance.new("Frame")
+Main.Parent = ScreenGui
+Main.Size = UDim2.fromScale(0.32, 0.36)
+Main.Position = UDim2.fromScale(0.5, 0.5)
+Main.AnchorPoint = Vector2.new(0.5, 0.5)
+Main.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+Main.BorderSizePixel = 0
+Main.BackgroundTransparency = 1
+
+Instance.new("UICorner", Main).CornerRadius = UDim.new(0, 16)
+
+TweenService:Create(Main, TweenInfo.new(0.35), {
+	BackgroundTransparency = 0
+}):Play()
+
+-- =========================
+-- TITLE
+-- =========================
+local Title = Instance.new("TextLabel")
+Title.Parent = Main
+Title.Size = UDim2.fromScale(1, 0.2)
+Title.BackgroundTransparency = 1
+Title.Text = "🔐 Gingerbread Executor"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextScaled = true
+
+-- =========================
+-- KEY INPUT
+-- =========================
+local KeyBox = Instance.new("TextBox")
+KeyBox.Parent = Main
+KeyBox.Size = UDim2.fromScale(0.85, 0.16)
+KeyBox.Position = UDim2.fromScale(0.5, 0.4)
+KeyBox.AnchorPoint = Vector2.new(0.5, 0.5)
+KeyBox.PlaceholderText = "Paste your key here..."
+KeyBox.Text = ""
+KeyBox.ClearTextOnFocus = false
+KeyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyBox.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+KeyBox.Font = Enum.Font.Gotham
+KeyBox.TextScaled = true
+KeyBox.BorderSizePixel = 0
+
+Instance.new("UICorner", KeyBox).CornerRadius = UDim.new(0, 10)
+
+-- =========================
+-- VALIDATE BUTTON
+-- =========================
+local Validate = Instance.new("TextButton")
+Validate.Parent = Main
+Validate.Size = UDim2.fromScale(0.6, 0.18)
+Validate.Position = UDim2.fromScale(0.5, 0.7)
+Validate.AnchorPoint = Vector2.new(0.5, 0.5)
+Validate.Text = "Validate Key"
+Validate.Font = Enum.Font.GothamBold
+Validate.TextScaled = true
+Validate.TextColor3 = Color3.fromRGB(255, 255, 255)
+Validate.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+Validate.BorderSizePixel = 0
+
+Instance.new("UICorner", Validate).CornerRadius = UDim.new(0, 12)
+
+-- =========================
+-- NOTIFY
+-- =========================
+local function Notify(msg, color)
+	local label = Instance.new("TextLabel")
+	label.Parent = Main
+	label.Size = UDim2.fromScale(0.9, 0.12)
+	label.Position = UDim2.fromScale(0.5, 0.88)
+	label.AnchorPoint = Vector2.new(0.5, 0.5)
+	label.BackgroundTransparency = 1
+	label.Text = msg
+	label.TextColor3 = color
+	label.Font = Enum.Font.Gotham
+	label.TextScaled = true
+
+	task.delay(2, function()
+		label:Destroy()
+	end)
+end
+
+-- =========================
+-- KEY LOGIC
+-- =========================
+local VALID_KEY = "GINGERBREAD-2025" -- replace with API later
+
+Validate.MouseButton1Click:Connect(function()
+	local key = KeyBox.Text
+
+	if key == "" then
+		Notify("Enter a key first!", Color3.fromRGB(255, 80, 80))
+		return
+	end
+
+	if key == VALID_KEY then
+		Notify("Key accepted. Loading hub...", Color3.fromRGB(80, 255, 120))
+
+		task.wait(1)
+
+		ScreenGui:Destroy()
+
+		-- =========================
+		-- 🚀 LOAD YOUR EXECUTOR HUB
+		-- =========================
+		-- loadstring(game:HttpGet("YOUR_SCRIPT_URL"))()
+		print("EXECUTOR HUB LOADED")
+
+	else
+		Notify("Invalid key!", Color3.fromRGB(255, 80, 80))
+	end
+end)
